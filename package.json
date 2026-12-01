@@ -1,0 +1,17 @@
+{
+  "name": "da-project3-dashboard",
+  "version": "1.0.0",
+  "description": "INFO 350 Project 3 dashboard served with Express (Practice 11 deployment)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Dante Agyei",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

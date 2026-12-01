@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  index.html – Project 3: Working with APIs
+  Author: Dante Agyei · INFO 350 – Intermediate Programming
+  Builds on the Project 1 & 2 dashboard with a new "Fetched Data" section
+  (data from a public API) and a "User Data" section (mock save to an API).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard – Project 3 | Dante Agyei</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>My Dashboard</h1>
+    </div>
+    <p class="subtitle">INFO 350 · Project 3 – Working with APIs</p>
+  </header>
+
+  <!-- ===== Summary tiles (updated by JavaScript) ===== -->
+  <section class="stats" aria-label="Dashboard summary">
+    <div class="stat" data-tooltip="Users fetched from the API">
+      <span class="stat-label">Users</span>
+      <span class="stat-value" id="stat-users">–</span>
+    </div>
+    <div class="stat" data-tooltip="Posts fetched from the API">
+      <span class="stat-label">Posts</span>
+      <span class="stat-value" id="stat-posts">–</span>
+    </div>
+    <div class="stat" data-tooltip="Users and posts you starred">
+      <span class="stat-label">Favorites</span>
+      <span class="stat-value" id="stat-favorites">0</span>
+    </div>
+    <div class="stat" data-tooltip="Posts you saved in the User Data section">
+      <span class="stat-label">Saved posts</span>
+      <span class="stat-value" id="stat-saved">0</span>
+    </div>
+  </section>
+
+  <main class="layout">
+
+    <!-- ================= FETCHED DATA SECTION ================= -->
+    <section class="panel" aria-labelledby="fetched-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="fetched-title">Fetched Data <span class="tag">Public API</span></h2>
+          <p class="panel-note">Live sample data from jsonplaceholder.typicode.com, loaded with <code>fetch()</code> + <code>async/await</code>.</p>
+        </div>
+        <p class="last-updated" id="last-updated"></p>
+      </div>
+
+      <!-- Success / info messages appear here -->
+      <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+      <!-- Dataset switcher and action buttons -->
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Choose data to show">
+          <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-type="users" data-tooltip="Show sample users">Users</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-type="posts" data-tooltip="Show sample posts">Posts</button>
+        </div>
+        <button id="view-all-btn" class="btn primary" type="button" data-tooltip="Show every record, not just the preview">View All</button>
+        <button id="reload-btn" class="btn" type="button" data-tooltip="Fetch fresh data from the API">&#8635; Reload</button>
+        <button id="clear-btn" class="btn" type="button" data-tooltip="Remove the fetched data from the page">&#10005; Clear</button>
+        <button id="error-btn" class="btn ghost" type="button" data-tooltip="Calls a broken URL to demo error handling">Test Error</button>
+      </div>
+
+      <!-- Search + favorites filter -->
+      <div class="toolbar">
+        <input type="search" id="search-input" class="search" placeholder="Search users by name, email, company or city…" aria-label="Search fetched data">
+        <label class="check" data-tooltip="Only show items you starred">
+          <input type="checkbox" id="favorites-only">
+          Favorites only <span id="fav-count" class="badge">0</span>
+        </label>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+
+      <!-- Cards are added here by ui.js -->
+      <div id="results" class="card-grid"></div>
+    </section>
+
+    <!-- ================= USER DATA SECTION ================= -->
+    <section class="panel" aria-labelledby="user-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="user-title">User Data <span class="tag tag-alt">Mock save</span></h2>
+          <p class="panel-note">Write a post and send it to the API with a <code>POST</code> request. The API is a mock backend, so it replies like a real server but doesn't keep the data.</p>
+        </div>
+      </div>
+
+      <form id="post-form" class="post-form" novalidate>
+        <label for="post-title">Title</label>
+        <input id="post-title" type="text" maxlength="80" placeholder="Give your post a title">
+
+        <label for="post-body">Message</label>
+        <textarea id="post-body" rows="4" maxlength="500" placeholder="What's on your mind?"></textarea>
+
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+        <button id="save-btn" class="btn primary" type="submit" data-tooltip="Sends your post to the API">Save Post</button>
+      </form>
+
+      <h3 class="list-title">Saved Posts</h3>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Dante Agyei · INFO 350 · Project 3 &nbsp;|&nbsp; Data from <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noopener">JSONPlaceholder</a>
+  </footer>
+
+  <!-- Scripts load in order: API layer → UI helpers → main controller -->
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="dashboard_project.js"></script>
+</body>
+</html>
